@@ -1,25 +1,21 @@
 from fastapi import FastAPI
 
+from app.api.router import api_router
 from app.core.config import settings
 
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
+    description="Production Ready AI Productivity Platform"
 )
+
+app.include_router(api_router)
 
 
 @app.get("/")
-def home():
+def root():
     return {
         "project": settings.APP_NAME,
         "version": settings.APP_VERSION,
-        "message": "Welcome to LifePilot AI 🚀",
-    }
-
-
-@app.get("/health")
-def health():
-    return {
-        "status": "healthy",
-        "debug": settings.DEBUG,
+        "status": "Running 🚀"
     }

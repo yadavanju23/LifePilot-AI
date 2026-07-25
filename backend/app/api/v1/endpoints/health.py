@@ -1,0 +1,12 @@
+from fastapi import APIRouter
+
+router = APIRouter()
+
+
+@router.get("/")
+def health():
+    return {
+        "status": "healthy",
+        "application": "LifePilot AI",
+        "message": "Backend running successfully 🚀"
+    }
