@@ -10,7 +10,7 @@ class Settings(BaseSettings):
 
     DEBUG: bool = True
 
-    DATABASE_URL: str = "postgresql://postgres:password@localhost:5432/lifepilot"
+    DATABASE_URL: str = "postgresql://postgres:anju@localhost:5432/lifepilot_ai"
 
     SECRET_KEY: str = "change_this_secret"
 
