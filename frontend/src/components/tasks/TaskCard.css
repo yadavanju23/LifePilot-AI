@@ -1,0 +1,134 @@
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff, #f8fbff);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.task-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.task-card__title {
+  margin: 0 0 0.25rem;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.task-card__subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.task-card__badges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.task-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.34rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.task-card__badge--high {
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+}
+
+.task-card__badge--medium {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+.task-card__badge--low {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.task-card__badge--pending {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+.task-card__badge--in-review {
+  background: rgba(37, 99, 235, 0.14);
+  color: #2563eb;
+}
+
+.task-card__badge--done {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.task-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #64748b;
+  font-size: 0.88rem;
+}
+
+.task-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.task-card__due {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.task-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-card__action {
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.task-card__action--edit {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.task-card__action--delete {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+@media (max-width: 560px) {
+  .task-card__top,
+  .task-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-card__actions {
+    width: 100%;
+  }
+
+  .task-card__action {
+    flex: 1;
+  }
+}

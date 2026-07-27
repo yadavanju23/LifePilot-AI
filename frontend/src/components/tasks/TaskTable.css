@@ -1,0 +1,135 @@
+.task-table {
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 45px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.task-table__desktop {
+  display: block;
+}
+
+.task-table__mobile {
+  display: none;
+}
+
+.task-table__empty {
+  padding: 2rem 1.2rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.task-table__desktop table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table__desktop th,
+.task-table__desktop td {
+  padding: 1rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.task-table__desktop th {
+  background: #f8fbff;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.task-table__title {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.task-table__subtitle {
+  font-size: 0.86rem;
+  color: #64748b;
+}
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.task-badge--high {
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+}
+
+.task-badge--medium {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+.task-badge--low {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.task-badge--pending {
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+.task-badge--in-review {
+  background: rgba(37, 99, 235, 0.14);
+  color: #2563eb;
+}
+
+.task-badge--done {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.task-table__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.task-table__button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.task-table__button--edit {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.task-table__button--delete {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.task-table__meta {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .task-table__desktop {
+    display: none;
+  }
+
+  .task-table__mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 0.85rem;
+  }
+}
