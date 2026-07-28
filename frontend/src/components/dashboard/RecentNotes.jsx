@@ -1,30 +1,25 @@
-import { FiStar, FiBookmark } from 'react-icons/fi';
+import { FiBookmark } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import './RecentNotes.css';
 
-const notes = [
-  { title: 'Product vision', tag: 'Strategy', favorite: true },
-  { title: 'Client follow-up ideas', tag: 'Inbox', favorite: false },
-  { title: 'Morning reflection', tag: 'Personal', favorite: true },
-];
-
-export default function RecentNotes() {
+export default function RecentNotes({ notes = [] }) {
   return (
     <section className="panel-card">
       <div className="section-heading">
         <h3>Recent Notes</h3>
-        <span>Saved this week</span>
+        <Link className="text-btn" to="/notes">View all</Link>
       </div>
       <div className="note-list">
-        {notes.map((note) => (
-          <article key={note.title} className="note-card">
+        {notes.length ? notes.map((note) => (
+          <article key={note.id} className="note-card">
             <div className="note-card__top">
-              <span className="note-tag">{note.tag}</span>
-              {note.favorite ? <FiStar className="note-favorite" /> : <FiBookmark />}
+              <span className="note-tag">{note.category || 'General'}</span>
+              <FiBookmark />
             </div>
             <h4>{note.title}</h4>
-            <p>Captured with clarity and ready to revisit when needed.</p>
+            <p>{note.content ? note.content.slice(0, 90) : 'No content yet.'}</p>
           </article>
-        ))}
+        )) : <div className="note-card"><p>No notes yet.</p></div>}
       </div>
     </section>
   );

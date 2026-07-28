@@ -1,14 +1,16 @@
-import { FiCheckCircle, FiClock, FiFileText, FiZap } from 'react-icons/fi';
+import { FiCheckCircle, FiClock, FiFileText, FiAlertTriangle, FiTarget } from 'react-icons/fi';
 import './StatsCards.css';
 
-const stats = [
-  { label: 'Completed', value: '24', detail: 'This week', icon: <FiCheckCircle /> },
-  { label: 'In Progress', value: '8', detail: 'Active now', icon: <FiClock /> },
-  { label: 'Notes', value: '31', detail: 'Saved ideas', icon: <FiFileText /> },
-  { label: 'Focus Score', value: '92%', detail: 'Steady trend', icon: <FiZap /> },
-];
+export default function StatsCards({ data }) {
+  const stats = [
+    { label: 'Completed Tasks', value: data.completedTasks.length, detail: 'Finished', icon: <FiCheckCircle /> },
+    { label: 'Pending Tasks', value: data.pendingTasks.length, detail: 'Still active', icon: <FiClock /> },
+    { label: 'Notes Count', value: data.notes.length, detail: 'Saved ideas', icon: <FiFileText /> },
+    { label: 'High Priority', value: data.highPriorityTasks.length, detail: 'Needs attention', icon: <FiAlertTriangle /> },
+    { label: 'Today\'s Tasks', value: data.todayTasks.length, detail: 'Scheduled today', icon: <FiTarget /> },
+    { label: 'Overdue Tasks', value: data.overdueTasks.length, detail: 'Past due', icon: <FiAlertTriangle /> },
+  ];
 
-export default function StatsCards() {
   return (
     <section className="stats-grid">
       {stats.map((stat) => (

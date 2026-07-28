@@ -1,10 +1,12 @@
-import { FiPlus, FiMessageSquare, FiBookOpen } from 'react-icons/fi';
+import { FiPlus, FiMessageSquare, FiBookOpen, FiCalendar } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import './QuickActions.css';
 
 const actions = [
-  { title: 'New Task', description: 'Capture your next priority', icon: <FiPlus /> },
-  { title: 'Ask AI', description: 'Get a plan in seconds', icon: <FiMessageSquare /> },
-  { title: 'Write Note', description: 'Capture a thought instantly', icon: <FiBookOpen /> },
+  { title: 'Create Task', description: 'Capture your next priority', icon: <FiPlus />, to: '/tasks' },
+  { title: 'Create Note', description: 'Keep a fresh idea nearby', icon: <FiBookOpen />, to: '/notes' },
+  { title: 'Open Calendar', description: 'Review deadlines and plans', icon: <FiCalendar />, to: '/calendar' },
+  { title: 'Open AI Assistant', description: 'Get a plan in seconds', icon: <FiMessageSquare />, to: '/ai-assistant' },
 ];
 
 export default function QuickActions() {
@@ -16,13 +18,13 @@ export default function QuickActions() {
       </div>
       <div className="quick-actions__list">
         {actions.map((action) => (
-          <article className="quick-action-card" key={action.title}>
+          <Link className="quick-action-card" key={action.title} to={action.to}>
             <div className="quick-action-card__icon">{action.icon}</div>
             <div>
               <h4>{action.title}</h4>
               <p>{action.description}</p>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

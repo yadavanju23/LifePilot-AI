@@ -1,32 +1,27 @@
 import { FiCircle, FiArrowRight } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 import './RecentTasks.css';
 
-const tasks = [
-  { title: 'Finalize onboarding flow', status: 'In Review', time: '2:30 PM' },
-  { title: 'Prep sprint goals', status: 'Pending', time: '4:00 PM' },
-  { title: 'Review client notes', status: 'Done', time: 'Today' },
-];
-
-export default function RecentTasks() {
+export default function RecentTasks({ tasks = [] }) {
   return (
     <section className="panel-card">
       <div className="section-heading">
-        <h3>Today’s Tasks</h3>
-        <button className="text-btn">View all <FiArrowRight /></button>
+        <h3>Recent Tasks</h3>
+        <Link className="text-btn" to="/tasks">View all <FiArrowRight /></Link>
       </div>
       <ul className="task-list">
-        {tasks.map((task) => (
-          <li key={task.title} className="task-item">
+        {tasks.length ? tasks.map((task) => (
+          <li key={task.id} className="task-item">
             <div className="task-item__left">
               <FiCircle />
               <div>
                 <h4>{task.title}</h4>
-                <p>{task.time}</p>
+                <p>{task.due_date ? new Date(task.due_date).toLocaleDateString() : 'No due date'}</p>
               </div>
             </div>
-            <span className={`task-badge ${task.status.toLowerCase().replace(/\s+/g, '-')}`}>{task.status}</span>
+            <span className={`task-badge ${(task.status || 'Pending').toLowerCase().replace(/\s+/g, '-')}`}>{task.status || 'Pending'}</span>
           </li>
-        ))}
+        )) : <li className="task-item"><p>No tasks available yet.</p></li>}
       </ul>
     </section>
   );

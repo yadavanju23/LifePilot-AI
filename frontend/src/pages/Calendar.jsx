@@ -1,7 +1,48 @@
-import MainLayout from '../components/layout/MainLayout';
-import '../styles/page-shell.css';
+import { useEffect, useMemo, useState } from "react";
+import MainLayout from "../components/layout/MainLayout";
+import CalendarDayModal from "../components/calendar/CalendarDayModal";
+import CalendarGrid from "../components/calendar/CalendarGrid";
+import CalendarHeader from "../components/calendar/CalendarHeader";
+import CalendarSidebar from "../components/calendar/CalendarSidebar";
+import "../styles/page-shell.css";
+import "../styles/calendar-analytics.css";
+import { getCalendarTasks } from "../services/calendarService";
 
 export default function Calendar() {
+  const [tasks, setTasks] = useState([]);
+  const [tasksByDate, setTasksByDate] = useState({});
+  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTasks = async () => {
+      try {
+        const data = await getCalendarTasks();
+        setTasks(data.tasks);
+        setTasksByDate(data.byDate);
+      } catch (error) {
+        console.error("Error loading calendar tasks:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTasks();
+  }, []);
+
+  const selectedDateTasks = useMemo(() => {
+    const key = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, "0")}-${String(selectedDate.getDate()).padStart(2, "0")}`;
+    return tasksByDate[key] || [];
+  }, [selectedDate, tasksByDate]);
+
+  const handleSelectTask = (task) => {
+    setSelectedTask(task);
+    setIsModalOpen(true);
+  };
+
   return (
     <MainLayout>
       <section className="page-shell">
@@ -10,45 +51,39 @@ export default function Calendar() {
             <p className="page-shell__eyebrow">Planning</p>
             <h2>Calendar</h2>
           </div>
-          <button className="page-shell__primary">+ Add Event</button>
         </div>
 
-        <div className="calendar-layout">
+        <div className="calendar-shell">
           <div className="calendar-card">
-            <div className="calendar-head">
-              <h3>July 2026</h3>
-              <span>Weekly overview</span>
-            </div>
-            <div className="calendar-grid-placeholder">
-              <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
-              {Array.from({ length: 35 }).map((_, index) => (
-                <div key={index} className="calendar-day">{index + 1}</div>
-              ))}
-            </div>
+            <CalendarHeader
+              currentMonth={currentMonth}
+              onPrevMonth={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
+              onNextMonth={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
+              onToday={() => {
+                const today = new Date();
+                setCurrentMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+                setSelectedDate(today);
+              }}
+            />
+
+            {loading ? (
+              <div className="calendar-sidebar__empty">Loading tasks...</div>
+            ) : (
+              <CalendarGrid
+                currentMonth={currentMonth}
+                selectedDate={selectedDate}
+                tasksByDate={tasksByDate}
+                onSelectDate={setSelectedDate}
+                onSelectTask={handleSelectTask}
+              />
+            )}
           </div>
 
-          <div className="panel-card">
-            <div className="section-heading">
-              <h3>Upcoming Events</h3>
-              <span>Next 3</span>
-            </div>
-            <div className="event-list">
-              <div className="event-item">
-                <strong>Design review</strong>
-                <span>10:00 AM</span>
-              </div>
-              <div className="event-item">
-                <strong>Focus block</strong>
-                <span>1:30 PM</span>
-              </div>
-              <div className="event-item">
-                <strong>Weekly sync</strong>
-                <span>4:00 PM</span>
-              </div>
-            </div>
-          </div>
+          <CalendarSidebar selectedDate={selectedDate} tasks={selectedDateTasks} />
         </div>
       </section>
+
+      <CalendarDayModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} task={selectedTask} />
     </MainLayout>
   );
 }

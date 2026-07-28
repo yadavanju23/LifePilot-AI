@@ -17,8 +17,47 @@
   gap: 1rem;
 }
 
+.loading-card {
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.dashboard-summary__content {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.dashboard-summary__ring {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dashboard-summary__ring span {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #0f172a;
+}
+
 @media (max-width: 1024px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-summary__content {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

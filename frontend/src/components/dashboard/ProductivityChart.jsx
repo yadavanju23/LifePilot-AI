@@ -1,19 +1,20 @@
 import './ProductivityChart.css';
 
-const bars = [60, 78, 72, 84, 90, 76, 88];
+export default function ProductivityChart({ data }) {
+  const weekly = data?.weeklyActivity || [];
+  const maxValue = Math.max(...weekly.map((item) => item.count), 1);
 
-export default function ProductivityChart() {
   return (
     <section className="panel-card chart-card">
       <div className="section-heading">
-        <h3>Productivity Chart</h3>
-        <span>Weekly trend</span>
+        <h3>Weekly Task Activity</h3>
+        <span>Real task activity</span>
       </div>
       <div className="chart-bars">
-        {bars.map((height, index) => (
-          <div key={index} className="chart-bar-wrap">
-            <div className="chart-bar" style={{ height: `${height}%` }} />
-            <span>{['M', 'T', 'W', 'T', 'F', 'S', 'S'][index]}</span>
+        {weekly.map((item) => (
+          <div key={item.label} className="chart-bar-wrap">
+            <div className="chart-bar" style={{ height: `${Math.max((item.count / maxValue) * 100, 10)}%` }} />
+            <span>{item.label}</span>
           </div>
         ))}
       </div>
